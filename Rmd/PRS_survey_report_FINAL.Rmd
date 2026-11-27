@@ -89,7 +89,6 @@ df <- read_rds(here("data/clean_data_20261112.rds"))
 facility_df <- read_rds(here("data/clean_merged_20261112.rds"))
 ```
 
-
 # Executive Summary
 
 The 2nd Chance Survey provides a descriptive snapshot of plastic and reconstructive surgery (PRS) practice and facility capacity, as reported by 42 eligible surgeons and trainees practising in 12 countries of sub-Saharan Africa (SSA). Respondents named 52 distinct facilities. Because recruitment relied on professional networks rather than a complete sampling frame, these results describe the participating sample. They do not estimate the national supply of surgeons or the prevalence of shortages across the region.
@@ -114,10 +113,10 @@ Meeting this demand is constrained by a small and unevenly distributed specialis
 
 The study aimed to describe the distribution, characteristics and capacity of the PRS workforce in SSA and of the facilities in which they practise. Its specific objectives were to:
 
-1. describe the number and geographic distribution of participating PRS surgeons;
-2. estimate PRS workforce density at national and regional levels;
-3. characterise scope of practice, workload and practice settings; and
-4. assess the availability of infrastructure, equipment, supplies, workforce and training resources at the facilities where respondents practise.
+1.  describe the number and geographic distribution of participating PRS surgeons;
+2.  estimate PRS workforce density at national and regional levels;
+3.  characterise scope of practice, workload and practice settings; and
+4.  assess the availability of infrastructure, equipment, supplies, workforce and training resources at the facilities where respondents practise.
 
 ## Scope of this Report
 
@@ -127,7 +126,7 @@ This report is intended for professional associations, training institutions, fu
 
 ## Study Design and Setting
 
-We conducted a cross-sectional, multi-country electronic survey of PRS providers practising in SSA, with a focus on countries affiliated with COSECSA and the West African College of Surgeons (WACS). Data were collected between [start date] and [end date] using a structured questionnaire administered through KoboToolbox.
+We conducted a cross-sectional, multi-country electronic survey of PRS providers practising in SSA, with a focus on countries affiliated with COSECSA and the West African College of Surgeons (WACS). Data were collected between September 1, 2026 and September 30, 2026 using a structured questionnaire administered through KoboToolbox.
 
 ## Participants and Eligibility
 
@@ -137,9 +136,9 @@ Surgeons were eligible if they were currently providing PRS services in an SSA c
 
 We used a purposive, census-style approach, inviting every eligible person who could be reached, complemented by snowball referral. Invitations were distributed through three overlapping channels:
 
-- **COSECSA.** COSECSA approved the study and distributed the survey link directly to its own contacts: its list of plastic and reconstructive surgery fellows and its general surgeon membership list. To protect member privacy, COSECSA did not share these contact lists with the study team. The team therefore received only aggregate list sizes from COSECSA, and could not verify how many invitations were delivered, send targeted reminders to non-responders, or identify individual COSECSA contacts.
-- **2nd Chance.** The study team sent the link directly to contacts in the 2nd Chance professional network and to PRS attendees of the COSECSA conference.
-- **Online sources.** The team sent the link directly to PRS providers identified through online searches and the published literature.
+-   **COSECSA.** COSECSA approved the study and distributed the survey link directly to its own contacts: its list of plastic and reconstructive surgery fellows and its general surgeon membership list. To protect member privacy, COSECSA did not share these contact lists with the study team. The team therefore received only aggregate list sizes from COSECSA, and could not verify how many invitations were delivered, send targeted reminders to non-responders, or identify individual COSECSA contacts.
+-   **2nd Chance.** The study team sent the link directly to contacts in the 2nd Chance professional network and to PRS attendees of the COSECSA conference.
+-   **Online sources.** The team sent the link directly to PRS providers identified through online searches and the published literature.
 
 Respondents were also invited to forward the link to eligible colleagues. Because the same open survey link was used across channels, responses could not be attributed to a specific recruitment channel.
 
@@ -153,8 +152,8 @@ Responses were de-identified using unique participant identifiers and stored on 
 
 The survey produced data at two levels, and the distinction matters for interpretation:
 
-- **Respondent level (N = 42).** Each surgeon reported on the resources available to them. Because a surgeon can work at several facilities and several surgeons can describe the same facility, respondent-level percentages describe *reported access*, not the share of facilities that have an item.
-- **Facility level (N = 52 named facilities).** Repeated reports of the same facility were consolidated by facility name. For staffing, values are shown as the median (minimum–maximum) of all reports for that facility. For availability items, each facility was classified by the most common (modal) response; facilities with tied or missing responses were excluded for that item. Infrastructure, equipment and training could be classified for up to 28 facilities.
+-   **Respondent level (N = 42).** Each surgeon reported on the resources available to them. Because a surgeon can work at several facilities and several surgeons can describe the same facility, respondent-level percentages describe *reported access*, not the share of facilities that have an item.
+-   **Facility level (N = 52 named facilities).** Repeated reports of the same facility were consolidated by facility name. For staffing, values are shown as the median (minimum–maximum) of all reports for that facility. For availability items, each facility was classified by the most common (modal) response; facilities with tied or missing responses were excluded for that item. Infrastructure, equipment and training could be classified for up to 28 facilities.
 
 One reported specialty accreditation year (1950) was incompatible with the respondent's age and was set to missing; this respondent was retained for all other analyses.
 
@@ -338,7 +337,8 @@ gt_participant_table
 The sample was predominantly early-career. The 30–39 age group was the largest (25 respondents, 59.5%), followed by 40–49 (6, 14.3%) and 50–59 (5, 11.9%); four respondents (9.5%) were under 30 and two (4.8%) over 59. Men outnumbered women by two to one (28 vs 14). As Figure 2 shows, the concentration in the 30–39 group held for both men and women.
 
 ```{r demo_pyramid, echo=F}
-# PURPOSE: Prepare and plot the age-by-gender demographic profile.
+# PURPOSE: Prepare and plot the age-by-gender demographic profile
+
 # Calculate counts and percentages by age group and gender
 pyramid_data <- df %>%
   # Keep only observations that satisfy the stated conditions.
@@ -378,7 +378,7 @@ demographic_pyramid <- pyramid_data %>%
       # Choose values from the true or false branch of this condition.
       hjust = if_else(plot_n < 0, 1.1, -0.1)
     ),
-    size = 4,
+    size = 2,
     show.legend = FALSE
   ) +
   # Exchange the plot axes to improve category-label readability.
@@ -401,7 +401,7 @@ demographic_pyramid <- pyramid_data %>%
     y = "Number of Surgeons",
     fill = "Gender"
   ) +
-  theme_policy(base_size = 20) +
+  theme_policy(base_size = 12) +
   theme(
     axis.ticks = element_blank(),
     panel.grid.major.y = element_blank(),
@@ -418,7 +418,7 @@ demographic_pyramid <- pyramid_data %>%
 demographic_pyramid
 ```
 
-### Country of Practice 
+### Country of Practice
 
 Respondents practised in 12 countries (Figure 3). Ethiopia (14, 33.3%) and Rwanda (9, 21.4%) together accounted for more than half of the sample, followed by Kenya and Uganda (4 each, 9.5%) and the Democratic Republic of the Congo, Nigeria and Tanzania (2 each, 4.8%). Burundi, Côte d'Ivoire, Malawi, Somalia and Togo each contributed one respondent. Only four respondents practised in West Africa. This distribution most likely reflects the reach of the COSECSA and 2nd Chance networks rather than the true distribution of PRS surgeons across SSA.
 
@@ -622,8 +622,9 @@ combined_choro_bar
 
 ### Professional Training and Position
 
-**Qualifications and Accreditation** 
-Table 2 summarises training backgrounds. A fellowship was the most common highest qualification (19, 45.2%), followed by a membership qualification (12, 28.6%) and a master's degree in surgery (7, 16.7%). COSECSA was the primary accrediting body for half of respondents (22, 52.4%), and national training programmes for a third (14, 33.3%); only two (4.8%) were accredited through WACS.
+**Qualifications and Accreditation**
+
+Table 2 summarizes training backgrounds. A fellowship was the most common highest qualification (19, 45.2%), followed by a membership qualification (12, 28.6%) and a master's degree in surgery (7, 16.7%). COSECSA was the primary accrediting body for half of respondents (22, 52.4%), and national training programmes for a third (14, 33.3%); only two (4.8%) were accredited through WACS.
 
 ```{r professional_table, echo=F}
 # PURPOSE: Compile professional training and experience measures into a presentation table.
@@ -946,7 +947,8 @@ yrs_practice <- practice_df %>%
 yrs_practice
 ```
 
-**Current Position** 
+**Current Position**
+
 Consultants or attending surgeons were the largest group (16, 38.1%), closely followed by residents or trainees (15, 35.7%). Academic faculty and fellows each accounted for four respondents (9.5%) and department heads for three (7.1%) (Table 3). Together with the age and accreditation data, this confirms that the responding workforce is largely junior to mid-career.
 
 ```{r position_table, echo=F}
@@ -1029,7 +1031,8 @@ gt_position_table
 # gtsave(gt_position_table, here("images/gt_current_professional_position.png"))
 ```
 
-**Subspecialty Interests** 
+**Subspecialty Interests**
+
 Respondents could select several subspecialties (Figure 5). General reconstructive surgery was the most common (30, 71.4%), followed by hand surgery and burns (22 each, 52.4%) and trauma reconstruction (19, 45.2%). Oncoplastic, paediatric and craniofacial surgery were each selected by 13 respondents (31.0%), aesthetic surgery by 9 (21.4%) and microsurgery by 8 (19.0%).
 
 ```{r factorize_subspecialty, include=F}
@@ -1145,11 +1148,11 @@ subspecialty_bar
 
 ## Practice Settings
 
-### Facilities Named 
+### Facilities Named
 
 Respondents named 52 distinct facilities in 12 countries, giving 73 respondent–facility links. The University Teaching Hospital of Kigali (CHUK) was named most often (8 respondents), followed by ALERT Comprehensive Specialized Hospital (5) and Yekatit 12 Hospital Medical College (4), both in Ethiopia, and Rwanda Military Teaching and Referral Hospital (3). AIC Kijabe Hospital (Kenya), AaBET Hospital, Felege Hiwot Hospital and Worabe Comprehensive Specialized Hospital (Ethiopia) and Mulago National Referral Hospital (Uganda) were each named by two respondents. The remaining 43 facilities were named once.
 
-### Facility Characteristics 
+### Facility Characteristics
 
 Most facilities were urban (45, 86.5%) (Table 4). Central, provincial and university hospitals each made up 11 facilities (21.2%), district hospitals 9 (17.3%) and central university hospitals 7 (13.5%). Public (18, 34.6%) and private (17, 32.7%) ownership were almost equally common; quasi-governmental, NGO and mission facilities together accounted for 14 (26.9%) and military facilities for 2 (3.8%). PRS care in the sample is therefore delivered across a varied mix of institutions, with a strong urban concentration.
 
@@ -1290,10 +1293,10 @@ make_facility_gt <- function(
       table.border.bottom.width = px(1)
     ) %>%
     # draw a light rule above each new section
-    tab_style(
-      style = list(cell_borders(sides = "top", color = "grey85", weight = px(1))),
-      locations = cells_body(rows = row_type == "section")
-    ) %>%
+    tab_style(style = list(cell_text(weight = "bold"), 
+                           cell_text(align = "left")),
+              locations = cells_body(rows = row_type == "section", columns = "n (%)")
+)  %>%
     # Rename displayed table columns without changing the underlying data.
     cols_label(Label = md(""), `n (%)` = md(""))
 
@@ -1346,9 +1349,12 @@ gt_num_facilities <- make_profile_table_gt(
   ),
   digits = 1,
   include_na_row = FALSE,
-  title = "Table 5. Number of facilities per respondent (N = 42 respondents)",
+  title = "Table 5. Number of facilities per respondent",
   overall_n_right = TRUE
-)
+) %>%
+  tab_options(
+    heading.align = "left"
+  )
 
 gt_num_facilities
 ```
@@ -1459,7 +1465,7 @@ facility_staffing %>%
 
 ## Clinical Practice
 
-### Scope of Procedures 
+### Scope of Procedures
 
 Figure 5 shows how often respondents performed 18 PRS procedures. Wound and burn care formed the core of practice: wound debridement (97.6%), split-thickness skin grafting (95.2%), full-thickness skin grafting (90.5%) and burn reconstruction (88.1%) were performed routinely by almost all respondents, and local or pedicled flaps (76.2%), burn excision (73.8%), contracture release (71.4%) and tendon repair (71.4%) by most. Cleft lip (66.7%) and cleft palate repair (64.3%) were also routine for about two-thirds.
 
@@ -1637,7 +1643,7 @@ ggplot(heatmap_data, aes(x = frequency, y = procedure, fill = percent)) +
 
 ```
 
-### Workload 
+### Workload
 
 Asked to name their three main workload categories, respondents most often chose burns and acute trauma (28 each, 66.7%), followed by hand surgery (21, 50.0%), scar revision (15, 35.7%) and cleft conditions (11, 26.2%) (Figure 7). Cancer-related reconstruction was selected by five (11.9%), and breast, aesthetic and other categories by one respondent each (2.4%). This pattern mirrors the procedure data and the regional burden of acute acquired conditions described in the literature [4].
 
@@ -2633,7 +2639,7 @@ equipment_country_data <- setNames(
 
 ## Infrastructure
 
-### Respondent-reported Access 
+### Respondent-reported Access
 
 Figure 8 shows how consistently respondents had access to 14 infrastructure items. Diagnostic imaging and utilities were the most reliable: X-ray was consistently available to 97.6% of respondents, oxygen and ultrasound to 90.5%, electricity to 85.7%, and running water and dedicated PRS operating time to 83.3%. Access to intensive care was more often intermittent (40.5%) than for any other item. The least reliable items were occupational therapy and temperature-controlled operating rooms (each consistently available to 45.2%) and patient warming devices (40.5%).
 
@@ -3175,7 +3181,6 @@ gt_training_capacity <- training_table_data %>%
 gt_training_capacity
 ```
 
-
 ### Training Needs
 
 Forty respondents described their training needs in free text (Figure 14). Microsurgery and craniofacial and cleft surgery were the most common themes (13 each, 32.5%), followed by aesthetic and cosmetic surgery (10, 25.0%) and burn and scar reconstruction (8, 20.0%). Seven respondents (17.5%) each mentioned hand and peripheral nerve surgery, breast and oncologic reconstruction, fellowships and mentorship, and training equipment and infrastructure. These themes describe priorities voiced by respondents, not population prevalence.
@@ -3314,13 +3319,13 @@ The procedure and equipment data reinforce each other. Microvascular surgery was
 
 ## Priorities for discussion
 
-- **Target specialised equipment gaps:** Explore shared-use or regional procurement mechanisms for microsurgical instruments, operating microscopes, negative pressure wound therapy and skin substitutes, reconciled first with facility inventories, case mix and maintenance capacity.
+-   **Target specialised equipment gaps:** Explore shared-use or regional procurement mechanisms for microsurgical instruments, operating microscopes, negative pressure wound therapy and skin substitutes, reconciled first with facility inventories, case mix and maintenance capacity.
 
-- **Strengthen perioperative support:** Assess access to intensive care, patient warming, temperature-controlled theatres, histopathology and occupational therapy, particularly where severe burns and complex reconstruction are managed.
+-   **Strengthen perioperative support:** Assess access to intensive care, patient warming, temperature-controlled theatres, histopathology and occupational therapy, particularly where severe burns and complex reconstruction are managed.
 
-- **Invest in clinical training networks:** Use higher-capacity teaching facilities to support supervised rotations, CPD and outreach to sites with little or no training activity, and monitor training outputs rather than the mere presence of a programme. Facilities with many trainees per specialist, such as those noted above, may need additional supervision capacity.
+-   **Invest in clinical training networks:** Use higher-capacity teaching facilities to support supervised rotations, CPD and outreach to sites with little or no training activity, and monitor training outputs rather than the mere presence of a programme. Facilities with many trainees per specialist, such as those noted above, may need additional supervision capacity.
 
-- **Improve workforce intelligence:** Work with COSECSA, WACS and national societies to build a verifiable sampling frame and unique facility identifiers, so that future rounds can estimate response rates and workforce density.
+-   **Improve workforce intelligence:** Work with COSECSA, WACS and national societies to build a verifiable sampling frame and unique facility identifiers, so that future rounds can estimate response rates and workforce density.
 
 ## Limitations
 
@@ -3330,9 +3335,9 @@ The sample was small, recruited through professional networks and concentrated i
 
 Among the surgeons who responded, PRS care in SSA is delivered by a young, mobile workforce that manages a heavy load of burns and trauma with reliable basic infrastructure but very limited access to the equipment, supporting services and training needed for advanced reconstruction. These findings provide a baseline for discussion with professional colleges, ministries of health and partners, and a template for a more complete regional workforce census.
 
-# Data provenance and reproducibility {-}
+# Data provenance and reproducibility {.unnumbered}
 
-Figures and tables are generated from `clean_data_20261112.rds`, `clean_merged_20261112.rds` and `training_theme_count.rds` (cleaned files dated 12 November 2026). Narrative statistics were reconciled against the 19 November 2026 draft; any change to the datasets will require the narrative to be re-checked. Recruitment totals were reconciled with the participant flow diagram. The COSECSA membership count remains provisional, and invitation delivery and eligibility of contacts have not been independently verified. 
+Figures and tables are generated from `clean_data_20261112.rds`, `clean_merged_20261112.rds` and `training_theme_count.rds` (cleaned files dated 12 November 2026). Narrative statistics were reconciled against the 19 November 2026 draft; any change to the datasets will require the narrative to be re-checked. Recruitment totals were reconciled with the participant flow diagram. The COSECSA membership count remains provisional, and invitation delivery and eligibility of contacts have not been independently verified.
 
 ```{r final-quality-checks, echo=FALSE, results='asis'}
 cat('\n\n**Data integrity snapshot:** ', nrow(df),
@@ -3344,15 +3349,14 @@ if (dplyr::n_distinct(facility_df$facility_name, na.rm = TRUE) != 52)
   warning('Distinct facility count differs from draft PDF; review prose.')
 ```
 
+# References {.unnumbered}
 
-# References {-}
-
-1. Meara JG, Leather AJM, Hagander L, et al. Global Surgery 2030: evidence and solutions for achieving health, welfare, and economic development. *Lancet*. 2015;386(9993):569–624.
-2. Nepogodiev D, Picciochi M, Ademuyiwa A, et al. Surgical health policy 2025–35: strengthening essential services for tomorrow's needs. *Lancet*. 2025;406(10505):860–80.
-3. Ibrahim A. Sub-specialization in plastic surgery in Sub-Saharan Africa: capacities, gaps and opportunities. *Pan Afr Med J*. 2014;19(1):5.
-4. Rodriguez Velásquez S, Bionda Valera CBG, Ahmad SI, et al. Mapping plastic reconstructive surgical needs and access barriers in Sub-Saharan Africa: a scoping review. *World J Surg*. 2026.
-5. Nasir AA, Adigun IA, Aderibigbe AB, Folari OO. Audit of emergency throughput of a plastic surgery unit in a developing country. *Ann Afr Med*. 2009;8(4):3.
-6. Guzman KJ, Gemo N, Martins DB, et al. Current challenges of plastic surgical care in Sub-Saharan Africa (Maputo, Mozambique). *Plast Reconstr Surg Glob Open*.
-7. Mugisha N, Uwishema O, Noureddine R, et al. Access to specialist plastic surgery in rural vs. urban areas of Africa. *BMC Surg*.
-8. Osei-Kuffour D, Banda CH, Campion A, et al. The evolution of the specialist surgeon workforce in East, Central and Southern Africa. *World J Surg*. 2025;49(4):946–54.
-9. O'Flynn E, Andrew J, Hutch A, et al. The specialist surgeon workforce in East, Central and Southern Africa: a situation analysis. *World J Surg*. 2016;40(11).
+1.  Meara JG, Leather AJM, Hagander L, et al. Global Surgery 2030: evidence and solutions for achieving health, welfare, and economic development. *Lancet*. 2015;386(9993):569–624.
+2.  Nepogodiev D, Picciochi M, Ademuyiwa A, et al. Surgical health policy 2025–35: strengthening essential services for tomorrow's needs. *Lancet*. 2025;406(10505):860–80.
+3.  Ibrahim A. Sub-specialization in plastic surgery in Sub-Saharan Africa: capacities, gaps and opportunities. *Pan Afr Med J*. 2014;19(1):5.
+4.  Rodriguez Velásquez S, Bionda Valera CBG, Ahmad SI, et al. Mapping plastic reconstructive surgical needs and access barriers in Sub-Saharan Africa: a scoping review. *World J Surg*. 2026.
+5.  Nasir AA, Adigun IA, Aderibigbe AB, Folari OO. Audit of emergency throughput of a plastic surgery unit in a developing country. *Ann Afr Med*. 2009;8(4):3.
+6.  Guzman KJ, Gemo N, Martins DB, et al. Current challenges of plastic surgical care in Sub-Saharan Africa (Maputo, Mozambique). *Plast Reconstr Surg Glob Open*.
+7.  Mugisha N, Uwishema O, Noureddine R, et al. Access to specialist plastic surgery in rural vs. urban areas of Africa. *BMC Surg*.
+8.  Osei-Kuffour D, Banda CH, Campion A, et al. The evolution of the specialist surgeon workforce in East, Central and Southern Africa. *World J Surg*. 2025;49(4):946–54.
+9.  O'Flynn E, Andrew J, Hutch A, et al. The specialist surgeon workforce in East, Central and Southern Africa: a situation analysis. *World J Surg*. 2016;40(11).
