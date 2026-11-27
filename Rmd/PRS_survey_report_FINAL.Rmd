@@ -328,8 +328,8 @@ gt_participant_table <- make_profile_table_gt(
 
 gt_participant_table
 
-# # Save Table
-#gtsave(gt_table, here("images/gt_participants_characteristics.png"))
+# Save Table
+# gtsave(gt_participant_table, here("images/FINAL/gt_participants_characteristics.png"))
 ```
 
 ### Age and Gender
@@ -411,7 +411,7 @@ demographic_pyramid <- pyramid_data %>%
   )
 
 # Save the graph
-# ggsave(filename = here("images/demographic_pyramid.png"), plot = demographic_pyramid, height = 10, width = 13, bg = "white")
+# ggsave(filename = here("images/FINAL/demographic_pyramid.png"), plot = demographic_pyramid, height = 10, width = 13, bg = "white")
 ```
 
 ```{r demo_pyramid_fig, fig.cap="Figure 2. Age and gender distribution of respondents (N = 42)."}
@@ -597,22 +597,14 @@ combined_choro_bar <-
                 right = 0.405,
                 top = 0.52)
 
-# ggsave(filename = here("images/combined_map_bar.png"),
+# Save graph
+# ggsave(filename = here("images/FINAL/combined_map_bar.png"),
 #        plot = combined_choro_bar,
 #        height = 10,
 #        width = 13,
-#        units = "in")
+#        units = "in",
+#        bg = "white")
 
-# ggsave(
-#   filename = here::here("images/combined_choro_bar.eps"),
-#   plot = combined_choro_bar,
-#   height = 10,
-#   width = 13,
-#   units = "in",
-#   dpi = 300,
-#   bg = "white",
-#   device = "eps"
-# )
 ```
 
 ```{r geographic_distribution, fig.cap="Figure 3. Geographic distribution of respondents by country of practice. Countries outside SSA are shown in grey.", fig.width=13, fig.height=6, out.width="100%", echo=F}
@@ -838,7 +830,7 @@ gt_training_table <- make_training_table_gt(
 )
 
 # Save Table
-# gtsave(gt_training_table, here("images/gt_training.png"))
+# gtsave(gt_training_table, here("images/FINAL/gt_training.png"))
 
 ```
 
@@ -939,8 +931,10 @@ yrs_practice <- practice_df %>%
   )
 
 # Save graph
-# ggsave(filename = here("images/histo_yrs_practice.png"), plot = yrs_practice,
-#                        height = 10, width = 13, bg = "white")
+# ggsave(filename = here("images/FINAL/histo_yrs_practice.png"), 
+#        plot = yrs_practice,
+#        height = 10, width = 13, 
+#        bg = "white")
 ```
 
 ```{r yrs_practice_fig, fig.cap="Figure 4. Years since specialty accreditation (n = 41). Grey curve: kernal density estimate scaled to frequency. Red dashed line: median (3 years)."}
@@ -1028,7 +1022,7 @@ gt_position_table <- position_summary %>%
 gt_position_table
 
 # Save gttable
-# gtsave(gt_position_table, here("images/gt_current_professional_position.png"))
+# gtsave(gt_position_table, here("images/FINAL/gt_current_professional_position.png"))
 ```
 
 **Subspecialty Interests**
@@ -1140,6 +1134,11 @@ subspecialty_bar <- clean_subspecialty %>%
       hjust = 0
     )
   )
+
+# Save graph
+# ggsave(plot = subspecialty_bar, filename = here("images/FINAL/subspecialty_barplot.png"),
+#        bg ="white",
+#        height = 10, width = 13)
 ```
 
 ```{r subspecialty_plotdisplay, fig.cap="Figure 5. Subspecialties practised by respondents (N = 42). Multiple selections permitted; percentages do not summ to 100%"}
@@ -1320,7 +1319,7 @@ gt_table <- make_facility_gt(
 gt_table
 
 # # Save Table
-#gtsave(gt_table, here("images/gt_participants_characteristics.png"))
+# gtsave(gt_table, here("images/FINAL/gt_facilities.png"))
 ```
 
 ### Working across Several Facilities
@@ -1357,6 +1356,9 @@ gt_num_facilities <- make_profile_table_gt(
   )
 
 gt_num_facilities
+
+# Save Table
+# gtsave(gt_num_facilities, here("images/FINAL/gt_num_facilities.png"))
 ```
 
 ## Workforce at Facilities
@@ -1421,7 +1423,7 @@ facility_staffing <- facility_df %>%
   arrange(facility_country, facility_name)
 
 # Create table grouped by country
-facility_staffing %>%
+gt_facility_staffing <- facility_staffing %>%
   # Convert the prepared data into a formatted gt table.
   gt(groupname_col = "facility_country") %>%
   # Rename displayed table columns without changing the underlying data.
@@ -1461,6 +1463,11 @@ facility_staffing %>%
       "Staffing counts were not independently verified."
     )
   )
+
+gt_facility_staffing
+
+# Save Table
+# gtsave(gt_facility_staffing, here("images/FINAL/gt_staffing.png"))
 ```
 
 ## Clinical Practice
@@ -1589,7 +1596,7 @@ heatmap_data <- heatmap_data %>%
 ```{r create_heatmap, fig.cap="Figure 6. Scope of procedures performed"}
 # PURPOSE: Create and display the facility-related heatmap.
 # Create heatmap
-ggplot(heatmap_data, aes(x = frequency, y = procedure, fill = percent)) +
+facility_heatmap <- ggplot(heatmap_data, aes(x = frequency, y = procedure, fill = percent)) +
   # Draw rectangular heatmap cells for the mapped values.
   geom_tile(color = "white", linewidth = 0.7) +
   # Add labels to the plotted data marks.
@@ -1641,6 +1648,11 @@ ggplot(heatmap_data, aes(x = frequency, y = procedure, fill = percent)) +
     legend.position = "none"
   )
 
+facility_heatmap
+
+# Save graph
+# ggsave(plot = facility_heatmap, filename = here("images/FINAL/facility_heatmap.png"),
+#        bg = "white")
 ```
 
 ### Workload
@@ -1818,6 +1830,9 @@ workload_bar <- workload_count %>%
     plot.margin = margin(10, 45, 10, 10)
   )
 
+# Save graph
+# ggsave(plot = workload_bar, filename = here("images/FINAL/workload_barplot.png"),
+#        bg = "white")
 ```
 
 ```{r display_workload, fig.cap="Figure 7. Top-three workload categories reported by respondents (N= 42). Up to three selections permitted."}
@@ -2652,6 +2667,10 @@ infra_respondent_heatmap <- plot_availability_heatmap(
   "Respondents"
 )
 infra_respondent_heatmap
+
+# Save graph
+# ggsave(plot = infra_respondent_heatmap, filename = here("images/FINAL/infra_resp_heatmap.png"),
+#        bg ="white")
 ```
 
 ### Facility-level Gaps
@@ -2665,7 +2684,16 @@ infra_gap_plot <- plot_infra_gap(
   "Critical Infrastructure Gaps",
   "Consistently available versus unavailable infrastructure across surveyed facilities"
 )
+
 infra_gap_plot
+
+# Save graph
+# ggsave(plot = infra_gap_plot, filename = here("images/FINAL/infra_gap_plot.png"),
+#        height = 14,
+#        width = 18,
+#        units = "in",
+#        dpi = 300,
+#        bg = "white")
 ```
 
 ## Differences between Countries
@@ -2698,7 +2726,16 @@ infra_consistency_bar <- infra_consistency_country %>%
   theme_policy(12) +
   theme(axis.ticks = element_blank(), panel.grid.major.y = element_blank(),
         legend.position = "none", plot.margin = margin(10, 50, 10, 10))
+
 infra_consistency_bar
+
+# Save graph
+# ggsave(plot = infra_consistency_bar, filename = here("images/FINAL/infra_consistency_bar.png"),
+#        height = 14,
+#        width = 18,
+#        units = "in",
+#        dpi = 300,
+#        bg = "white")
 ```
 
 Figure 11 breaks the results down by item and country.
@@ -2742,6 +2779,12 @@ infra_country_heatmap_plot <- ggplot(
         legend.position = "none")
 
 infra_country_heatmap_plot
+
+# Save graph
+# ggsave(plot = infra_country_heatmap_plot, filename = here("images/FINAL/infra_country_heatmap.png"),
+#        bg = "white",
+#        height = 9,
+#        width = 14)
 ```
 
 ## Equipment and Supplies
@@ -2757,7 +2800,12 @@ eq_respondent_heatmap <- plot_availability_heatmap(
   "Equipment Available", "Distribution of surgeon-reported equipment frequency",
   "Respondents"
 )
+
 eq_respondent_heatmap
+
+# Save graph
+# ggsave(plot = eq_respondent_heatmap, filename = here("images/FINAL/eq_resp_heatmap.png"),
+#        bg = "white")
 ```
 
 ### Facility-level Availability
@@ -2778,6 +2826,12 @@ equipment_dotplot <- plot_equipment_dotplot(
 
 # Display the overall figure.
 equipment_dotplot
+
+# Save graph
+# ggsave(plot = equipment_dotplot, filename = here("images/FINAL/equipment_dotplot.png"),
+#        bg = "white",
+#        height = 9,
+#        width = 14)
 ```
 
 ## Training
@@ -3179,6 +3233,11 @@ gt_training_capacity <- training_table_data %>%
   )
 
 gt_training_capacity
+
+# Save table
+# gtsave(
+#   gt_training_capacity,
+#   filename = here("images/FINAL/gt_training_capacity.png"))
 ```
 
 ### Training Needs
@@ -3302,6 +3361,10 @@ training_themes_bar <- ggplot(
       hjust = 0
     )
   )
+
+# Save graph
+# ggsave(plot = training_themes_bar, filename = here("images/FINAL/training_themes_barplot.png"),
+#        bg = "white")
 ```
 
 ```{r training-needs, fig.cap="Figure 14. Training needs by coded theme among respondents who reported needs (n = 40). Multiple themes permitted per respondent."}
